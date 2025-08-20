@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Roll Call System - Professional Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        header h1 {
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .features-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            margin-bottom: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            position: relative;
+        }
+
+        .section-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-content {
+            padding: 30px;
+        }
+
+        .version-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .version-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .version-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        .version-card:hover::before {
+            opacity: 1;
+            animation: shine 1s ease-in-out;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .version-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .version-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .version-features {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .version-features li {
+            padding: 5px 0;
+            color: #555;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .version-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .code-section {
+            margin: 30px 0;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            background: #2d3748;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .code-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .copy-btn {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-left: auto;
+        }
+
+        .copy-btn:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.4);
+        }
+
+        .copy-btn.copied {
+            background: #38a169;
+            transform: scale(0.95);
+        }
+
+        .code-container {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 0 0 10px 10px;
+            overflow-x: auto;
+            max-height: 500px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        .code-container::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .code-container::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+
+        .code-container::-webkit-scrollbar-thumb {
+            background: #4a5568;
+            border-radius: 4px;
+        }
+
+        .output-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .output-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .output-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .output-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .output-description {
+            padding: 20px;
+        }
+
+        .output-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .output-text {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .tech-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            transform: translateY(-3px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .demo-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .demo-title {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .demo-console {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.1);
+            color: white;
+            border-radius: 20px;
+            margin-top: 40px;
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-subtitle {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .version-comparison {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Dynamic Roll Call System</h1>
+            <p>Advanced Attendance Management for Online Classes</p>
+            <div class="tech-stack">
+                <span class="tech-badge">Python 3.8+</span>
+                <span class="tech-badge">JSON Configuration</span>
+                <span class="tech-badge">Google Forms Integration</span>
+                <span class="tech-badge">Pandas & CSV</span>
+                <span class="tech-badge">Real-time Processing</span>
+            </div>
+        </header>
+
+        <div class="features-overview">
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <div class="feature-title">Dynamic Processing</div>
+                <div class="feature-desc">Real-time attendance processing with adaptive parsing algorithms</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📊</span>
+                <div class="feature-title">Smart Analytics</div>
+                <div class="feature-desc">Comprehensive statistics and trend analysis for better insights</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔄</span>
+                <div class="feature-title">Multi-format Support</div>
+                <div class="feature-desc">Supports Google Forms, CSV, and manual input formats</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">💾</span>
+                <div class="feature-title">Persistent Storage</div>
+                <div class="feature-desc">Auto-save configuration with complete attendance history</div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number">2</span>
+                <span class="stat-label">Versions Available</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Lines of Code</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">15+</span>
+                <span class="stat-label">Key Features</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Python Native</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>📋 System Overview</h2>
+                <p>Two powerful versions designed for different use cases</p>
+            </div>
+            <div class="section-content">
+                <div class="version-comparison">
+                    <div class="version-card">
+                        <div class="version-number">Version 1.0</div>
+                        <div class="version-title">Basic Dynamic Roll Call</div>
+                        <p>Perfect for simple attendance management with real-time processing capabilities.</p>
+                        <ul class="version-features">
+                            <li>Dynamic student management</li>
+                            <li>Real-time attendance processing</li>
+                            <li>Interactive console interface</li>
+                            <li>JSON-based configuration</li>
+                            <li>Attendance trend analysis</li>
+                            <li>Export/Import functionality</li>
+                        </ul>
+                    </div>
+                    <div class="version-card">
+                        <div class="version-number">Version 2.0</div>
+                        <div class="version-title">Google Forms Integration</div>
+                        <p>Advanced version with Google Forms support and enhanced name management.</p>
+                        <ul class="version-features">
+                            <li>Google Forms CSV import</li>
+                            <li>Advanced name parsing</li>
+                            <li>Multiple data formats support</li>
+                            <li>Ordered display options</li>
+                            <li>Enhanced student profiles</li>
+                            <li>Professional export features</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>💻 Version 1.0 - Basic Dynamic System</h2>
+                <p>Core attendance management with dynamic processing</p>
+            </div>
+            <div class="section-content">
+                <div class="code-section">
+                    <div class="code-header">
+                        <span class="code-title">📄 dynamic_roll_call_v1.py</span>
+                        <button class="copy-btn" onclick="copyCode('code1')">📋 Copy Code</button>
+                    </div>
+                    <div class="code-container">
+                        <pre id="code1"># Dynamic Online Class Roll Call System
+                            # Dynamic Online Class Roll Call System
+                            import re
+                            import json
+                            import os
+                            from datetime import datetime
+                            from typing import List, Dict, Optional, Union
+                            
+                            class DynamicRollCallManager:
+                                """A dynamic roll call management system that adapts to real-time data"""
+                                
+                                def __init__(self, config_file: str = "roll_call_config.json"):
+                                    self.config_file = config_file
+                                    self.master_roster = []
+                                    self.attendance_history = {}
+                                    self.current_session = None
+                                    self.load_configuration()
+                                
+                                def load_configuration(self):
+                                    """Dynamically load configuration from file or create default"""
+                                    try:
+                                        if os.path.exists(self.config_file):
+                                            with open(self.config_file, 'r') as f:
+                                                config = json.load(f)
+                                                self.master_roster = config.get('master_roster', [])
+                                                self.attendance_history = config.get('attendance_history', {})
+                                        else:
+                                            self.create_default_config()
+                                    except Exception as e:
+                                        print(f"Error loading config: {e}. Using defaults.")
+                                        self.create_default_config()
+                                
+                                def create_default_config(self):
+                                    """Create default configuration dynamically"""
+                                    self.master_roster = []
+                                    self.attendance_history = {}
+                                    self.save_configuration()
+                                
+                                def save_configuration(self):
+                                    """Save current state dynamically"""
+                                    config = {
+                                        'master_roster': self.master_roster,
+                                        'attendance_history': self.attendance_history,
+                                        'last_updated': datetime.now().isoformat()
+                                    }
+                                    with open(self.config_file, 'w') as f:
+                                        json.dump(config, f, indent=2)
+                                
+                                def add_students_dynamically(self, students: Union[List[str], str]):
+                                    """Dynamically add students to master roster"""
+                                    if isinstance(students, str):
+                                        students = [students]
+                                    
+                                    for student in students:
+                                        if student not in self.master_roster:
+                                            self.master_roster.append(student)
+                                            print(f"✅ Added student: {student}")
+                                        else:
+                                            print(f"⚠️ Student {student} already exists")
+                                    
+                                    self.master_roster.sort(key=lambda x: int(x))
+                                    self.save_configuration()
+                                
+                                def remove_students_dynamically(self, students: Union[List[str], str]):
+                                    """Dynamically remove students from master roster"""
+                                    if isinstance(students, str):
+                                        students = [students]
+                                    
+                                    for student in students:
+                                        if student in self.master_roster:
+                                            self.master_roster.remove(student)
+                                            print(f"❌ Removed student: {student}")
+                                        else:
+                                            print(f"⚠️ Student {student} not found")
+                                    
+                                    self.save_configuration()
+                                
+                                def process_live_attendance(self, attendee_data: str, session_name: str = None) -> Dict:
+                                    """Process attendance data in real-time with dynamic analysis"""
+                                    if not session_name:
+                                        session_name = f"Session_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+                                    
+                                    self.current_session = session_name
+                                    
+                                    # Extract data dynamically
+                                    present_students = self.extract_roll_numbers_robust(attendee_data)
+                                    name_mapping = self.create_name_roll_map(attendee_data)
+                                    absentees = self.find_absentees_dynamic(present_students)
+                                    
+                                    # Dynamic analysis
+                                    attendance_stats = self.calculate_dynamic_stats(present_students, absentees)
+                                    
+                                    # Store in history
+                                    session_data = {
+                                        'timestamp': datetime.now().isoformat(),
+                                        'present': present_students,
+                                        'absent': absentees,
+                                        'name_mapping': name_mapping,
+                                        'stats': attendance_stats,
+                                        'total_expected': len(self.master_roster),
+                                        'total_present': len(present_students)
+                                    }
+                                    
+                                    self.attendance_history[session_name] = session_data
+                                    self.save_configuration()
+                                    
+                                    return session_data
+                                
+                                def extract_roll_numbers_robust(self, attendee_data: str) -> List[str]:
+                                    """Dynamically extract roll numbers with adaptive parsing"""
+                                    lines = attendee_data.strip().split('\n')
+                                    roll_numbers = []
+                                    
+                                    for line in lines:
+                                        line = line.strip()
+                                        if not line:
+                                            continue
+                                        
+                                        # Dynamic pattern matching for various formats
+                                        patterns = [
+                                            r'\b(\d{2,4})\b$',  # Roll number at end
+                                            r'\b(\d{2,4})\b',   # Any roll number pattern
+                                            r'(\d+)$'           # Any digits at end
+                                        ]
+                                        
+                                        for pattern in patterns:
+                                            matches = re.findall(pattern, line)
+                                            if matches:
+                                                potential_roll = matches[-1]  # Take the last match
+                                                if potential_roll.isdigit() and 1 <= len(potential_roll) <= 4:
+                                                    formatted_roll = potential_roll.zfill(3)
+                                                    if formatted_roll not in roll_numbers:
+                                                        roll_numbers.append(formatted_roll)
+                                                    break
+                                    
+                                    return sorted(roll_numbers, key=int)
+                                
+                                def create_name_roll_map(self, attendee_data: str) -> Dict[str, str]:
+                                    """Dynamically create name-roll mapping with adaptive parsing"""
+                                    lines = attendee_data.strip().split('\n')
+                                    name_roll_map = {}
+                                    
+                                    for line in lines:
+                                        line = line.strip()
+                                        if not line:
+                                            continue
+                                        
+                                        # Dynamic name extraction
+                                        words = line.split()
+                                        if len(words) < 2:
+                                            continue
+                                        
+                                        # Try to find roll number
+                                        roll_candidates = [word for word in words if word.isdigit() and 1 <= len(word) <= 4]
+                                        if roll_candidates:
+                                            roll_number = roll_candidates[-1].zfill(3)
+                                            # Extract name (everything except the roll number)
+                                            name_words = [word for word in words if word != roll_candidates[-1]]
+                                            full_name = ' '.join(name_words)
+                                            
+                                            if full_name:  # Only add if name exists
+                                                name_roll_map[roll_number] = full_name
+                                    
+                                    return dict(sorted(name_roll_map.items(), key=lambda x: int(x[0])))
+                                
+                                def find_absentees_dynamic(self, present_students: List[str]) -> List[str]:
+                                    """Dynamically find absentees based on current roster"""
+                                    present_set = set(present_students)
+                                    master_set = set(roll.zfill(3) for roll in self.master_roster)
+                                    absentees = master_set - present_set
+                                    return sorted(list(absentees), key=int)
+                                
+                                def calculate_dynamic_stats(self, present: List[str], absent: List[str]) -> Dict:
+                                    """Calculate real-time attendance statistics"""
+                                    total_expected = len(self.master_roster)
+                                    total_present = len(present)
+                                    total_absent = len(absent)
+                                    
+                                    attendance_percentage = (total_present / total_expected * 100) if total_expected > 0 else 0
+                                    
+                                    return {
+                                        'attendance_percentage': round(attendance_percentage, 2),
+                                        'total_expected': total_expected,
+                                        'total_present': total_present,
+                                        'total_absent': total_absent,
+                                        'is_good_attendance': attendance_percentage >= 75,
+                                        'status': 'Excellent' if attendance_percentage >= 90 else 
+                                                 'Good' if attendance_percentage >= 75 else 
+                                                 'Needs Improvement'
+                                    }
+                                
+                                def get_attendance_trends(self, days: int = 7) -> Dict:
+                                    """Dynamic analysis of attendance trends"""
+                                    recent_sessions = list(self.attendance_history.items())[-days:]
+                                    
+                                    if not recent_sessions:
+                                        return {'error': 'No attendance data available'}
+                                    
+                                    trend_data = {
+                                        'sessions_analyzed': len(recent_sessions),
+                                        'average_attendance': 0,
+                                        'attendance_trend': [],
+                                        'frequent_absentees': {},
+                                        'perfect_attendance': []
+                                    }
+                                    
+                                    # Calculate trends
+                                    total_attendance = 0
+                                    absentee_count = {}
+                                    
+                                    for session_name, session_data in recent_sessions:
+                                        attendance_pct = session_data['stats']['attendance_percentage']
+                                        total_attendance += attendance_pct
+                                        trend_data['attendance_trend'].append({
+                                            'session': session_name,
+                                            'percentage': attendance_pct
+                                        })
+                                        
+                                        # Count absences
+                                        for absent_student in session_data['absent']:
+                                            absentee_count[absent_student] = absentee_count.get(absent_student, 0) + 1
+                                    
+                                    trend_data['average_attendance'] = round(total_attendance / len(recent_sessions), 2)
+                                    trend_data['frequent_absentees'] = {k: v for k, v in absentee_count.items() if v > len(recent_sessions) * 0.3}
+                                    
+                                    return trend_data
+                                
+                                def interactive_mode(self):
+                                    """Interactive dynamic roll call system"""
+                                    print("🎓 Dynamic Roll Call Manager - Interactive Mode")
+                                    print("=" * 60)
+                                    
+                                    while True:
+                                        print("\n📋 Available Actions:")
+                                        print("1. Process Live Attendance")
+                                        print("2. Add Students to Roster")
+                                        print("3. Remove Students from Roster")
+                                        print("4. View Master Roster")
+                                        print("5. View Attendance History")
+                                        print("6. Get Attendance Trends")
+                                        print("7. Import Attendance Data from File")
+                                        print("8. Export Current Session")
+                                        print("0. Exit")
+                                        
+                                        choice = input("\n🔹 Enter your choice: ").strip()
+                                        
+                                        try:
+                                            if choice == '1':
+                                                self.handle_live_attendance()
+                                            elif choice == '2':
+                                                self.handle_add_students()
+                                            elif choice == '3':
+                                                self.handle_remove_students()
+                                            elif choice == '4':
+                                                self.display_master_roster()
+                                            elif choice == '5':
+                                                self.display_attendance_history()
+                                            elif choice == '6':
+                                                self.display_trends()
+                                            elif choice == '7':
+                                                self.import_from_file()
+                                            elif choice == '8':
+                                                self.export_session()
+                                            elif choice == '0':
+                                                print("👋 Goodbye! Configuration saved automatically.")
+                                                break
+                                            else:
+                                                print("❌ Invalid choice. Please try again.")
+                                                
+                                        except KeyboardInterrupt:
+                                            print("\n\n👋 Exiting... Configuration saved.")
+                                            break
+                                        except Exception as e:
+                                            print(f"❌ Error: {e}")
+                                
+                                def handle_live_attendance(self):
+                                    """Handle live attendance input"""
+                                    print("\n📝 Enter Attendance Data (Paste from Google Meet)")
+                                    print("Format: FirstName LastName RollNumber")
+                                    print("Enter 'END' on a new line when finished:\n")
+                                    
+                                    lines = []
+                                    while True:
+                                        line = input()
+                                        if line.strip().upper() == 'END':
+                                            break
+                                        lines.append(line)
+                                    
+                                    attendee_data = '\n'.join(lines)
+                                    session_name = input("\n🏷️ Enter session name (or press Enter for auto-generated): ").strip()
+                                    
+                                    if not session_name:
+                                        session_name = None
+                                    
+                                    result = self.process_live_attendance(attendee_data, session_name)
+                                    self.display_session_results(result)
+                                
+                                def handle_add_students(self):
+                                    """Handle adding students dynamically"""
+                                    print("\n➕ Add Students to Master Roster")
+                                    students_input = input("Enter roll numbers (comma-separated): ").strip()
+                                    
+                                    if students_input:
+                                        students = [s.strip().zfill(3) for s in students_input.split(',')]
+                                        self.add_students_dynamically(students)
+                                
+                                def handle_remove_students(self):
+                                    """Handle removing students dynamically"""
+                                    print("\n➖ Remove Students from Master Roster")
+                                    students_input = input("Enter roll numbers to remove (comma-separated): ").strip()
+                                    
+                                    if students_input:
+                                        students = [s.strip().zfill(3) for s in students_input.split(',')]
+                                        self.remove_students_dynamically(students)
+                                
+                                def display_master_roster(self):
+                                    """Display current master roster"""
+                                    print(f"\n📚 Master Roster ({len(self.master_roster)} students):")
+                                    if self.master_roster:
+                                        for i, student in enumerate(self.master_roster, 1):
+                                            print(f"  {i:2d}. {student}")
+                                    else:
+                                        print("  No students in roster. Add some students first.")
+                                
+                                def display_attendance_history(self):
+                                    """Display attendance history"""
+                                    print(f"\n📊 Attendance History ({len(self.attendance_history)} sessions):")
+                                    
+                                    if not self.attendance_history:
+                                        print("  No attendance history available.")
+                                        return
+                                    
+                                    for session_name, session_data in list(self.attendance_history.items())[-5:]:  # Show last 5
+                                        timestamp = datetime.fromisoformat(session_data['timestamp']).strftime('%Y-%m-%d %H:%M')
+                                        stats = session_data['stats']
+                                        print(f"\n  📅 {session_name} ({timestamp})")
+                                        print(f"     Present: {stats['total_present']}/{stats['total_expected']} ({stats['attendance_percentage']}%)")
+                                        print(f"     Status: {stats['status']}")
+                                
+                                def display_trends(self):
+                                    """Display attendance trends"""
+                                    days = int(input("\nAnalyze last how many sessions? (default 7): ") or "7")
+                                    trends = self.get_attendance_trends(days)
+                                    
+                                    print(f"\n📈 Attendance Trends (Last {trends.get('sessions_analyzed', 0)} sessions):")
+                                    print(f"   Average Attendance: {trends.get('average_attendance', 0)}%")
+                                    
+                                    if trends.get('frequent_absentees'):
+                                        print("   Frequent Absentees:")
+                                        for student, count in trends['frequent_absentees'].items():
+                                            print(f"     {student}: {count} absences")
+                                
+                                def import_from_file(self):
+                                    """Import attendance data from file"""
+                                    filename = input("Enter filename to import from: ").strip()
+                                    try:
+                                        with open(filename, 'r') as f:
+                                            attendee_data = f.read()
+                                        
+                                        session_name = input("Enter session name for this import: ").strip()
+                                        result = self.process_live_attendance(attendee_data, session_name)
+                                        self.display_session_results(result)
+                                        
+                                    except FileNotFoundError:
+                                        print(f"❌ File '{filename}' not found.")
+                                    except Exception as e:
+                                        print(f"❌ Error reading file: {e}")
+                                
+                                def export_session(self):
+                                    """Export current session data"""
+                                    if not self.attendance_history:
+                                        print("❌ No session data to export.")
+                                        return
+                                    
+                                    latest_session = list(self.attendance_history.keys())[-1]
+                                    filename = f"attendance_export_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+                                    
+                                    with open(filename, 'w') as f:
+                                        json.dump(self.attendance_history[latest_session], f, indent=2)
+                                    
+                                    print(f"✅ Session data exported to: {filename}")
+                                
+                                def display_session_results(self, session_data: Dict):
+                                    """Display session results dynamically"""
+                                    print("\n" + "="*60)
+                                    print("📊 ATTENDANCE ANALYSIS RESULTS")
+                                    print("="*60)
+                                    
+                                    stats = session_data['stats']
+                                    print(f"📅 Session: {self.current_session}")
+                                    print(f"🕐 Time: {datetime.fromisoformat(session_data['timestamp']).strftime('%Y-%m-%d %H:%M:%S')}")
+                                    print(f"👥 Present: {stats['total_present']}/{stats['total_expected']} students")
+                                    print(f"📈 Attendance: {stats['attendance_percentage']}%")
+                                    print(f"🏆 Status: {stats['status']}")
+                                    
+                                    if session_data['present']:
+                                        print(f"\n✅ Present Students ({len(session_data['present'])}):")
+                                        for roll in session_data['present']:
+                                            name = session_data['name_mapping'].get(roll, 'Unknown')
+                                            print(f"   {roll}: {name}")
+                                    
+                                    if session_data['absent']:
+                                        print(f"\n❌ Absent Students ({len(session_data['absent'])}):")
+                                        for roll in session_data['absent']:
+                                            print(f"   {roll}")
+                            
+                            
+                            # ==================== MAIN DYNAMIC EXECUTION ====================
+                            def main():
+                                """Main function for dynamic roll call system"""
+                                print("🚀 Starting Dynamic Roll Call Manager...")
+                                
+                                # Create dynamic manager
+                                manager = DynamicRollCallManager()
+                                
+                                # Check if this is first run
+                                if not manager.master_roster:
+                                    print("\n🔧 First time setup detected!")
+                                    setup = input("Would you like to add some students to get started? (y/n): ").lower().strip()
+                                    
+                                    if setup == 'y':
+                                        default_students = input("Enter roll numbers (comma-separated) or press Enter for demo data: ").strip()
+                                        
+                                        if not default_students:
+                                            # Demo data for testing
+                                            default_students = "001,002,012,025,045,099,101"
+                                        
+                                        students = [s.strip().zfill(3) for s in default_students.split(',')]
+                                        manager.add_students_dynamically(students)
+                                
+                                # Start interactive mode
+                                manager.interactive_mode()
+                            
+                            
+                            if __name__ == "__main__":
+                                main()</pre>
+                    </div>
+                </div>
+
+                <div class="demo-section">
+                    <div class="demo-title">📱 Sample Output - Interactive Menu</div>
+                    <div class="demo-console">🎓 Dynamic Roll Call Manager - Interactive Mode
+============================================================
+
+📋 Available Actions:
+1. Process Live Attendance
+2. Add Students to Roster  
+3. Remove Students from Roster
+4. View Master Roster
+5. View Attendance History
+6. Get Attendance Trends
+7. Import Attendance Data from File
+8. Export Current Session
+0. Exit
+
+🔹 Enter your choice: 1
+
+📝 Enter Attendance Data (Paste from Google Meet)
+Format: FirstName LastName RollNumber
+Enter 'END' on a new line when finished:
+
+Alice Johnson 001
+Bob Smith 002  
+Charlie Brown 012
+END
+
+✅ Processing attendance...
+============================================================
+📊 ATTENDANCE ANALYSIS RESULTS
+============================================================
+📅 Session: Session_20241201_143022
+🕐 Time: 2024-12-01 14:30:22
+👥 Present: 3/5 students  
+📈 Attendance: 60.0%
+🏆 Status: Needs Improvement</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>🔗 Version 2.0 - Google Forms Integration</h2>
+                <p>Advanced system with Google Forms support and enhanced features</p>
+            </div>
+            <div class="section-content">
+                <div class="code-section">
+                    <div class="code-header">
+                        <span class="code-title">📄 google_forms_roll_call_v2.py</span>
+                        <button class="copy-btn" onclick="copyCode('code2')">📋 Copy Code</button>
+                    </div>
+                    <div class="code-container">
+                        <pre id="code2"># Google Forms Integrated Roll Call System
+                            # Google Forms Integrated Roll Call System
+                            import re
+                            import json
+                            import os
+                            import csv
+                            from datetime import datetime
+                            from typing import List, Dict, Optional, Union, Tuple
+                            import pandas as pd
+                            
+                            class GoogleFormsRollCallManager:
+                                """Enhanced roll call manager with Google Forms integration"""
+                                
+                                def __init__(self, config_file: str = "roll_call_config.json"):
+                                    self.config_file = config_file
+                                    self.master_roster = {}  # Changed to dict: {roll_number: full_name}
+                                    self.attendance_history = {}
+                                    self.current_session = None
+                                    self.google_forms_patterns = [
+                                        # Common Google Forms response patterns
+                                        r'^(.+?)\s+(\d{2,4})$',  # "First Last RollNumber"
+                                        r'^(\d{2,4})\s+(.+?)$',  # "RollNumber First Last"
+                                        r'^(.+?)\s*[\-\,\|]\s*(\d{2,4})$',  # "First Last - RollNumber"
+                                        r'^(\d{2,4})\s*[\-\,\|]\s*(.+?)$',  # "RollNumber - First Last"
+                                    ]
+                                    self.load_configuration()
+                                
+                                def load_configuration(self):
+                                    """Load configuration from file or create default"""
+                                    try:
+                                        if os.path.exists(self.config_file):
+                                            with open(self.config_file, 'r') as f:
+                                                config = json.load(f)
+                                                self.master_roster = config.get('master_roster', {})
+                                                self.attendance_history = config.get('attendance_history', {})
+                                        else:
+                                            self.create_default_config()
+                                    except Exception as e:
+                                        print(f"Error loading config: {e}. Using defaults.")
+                                        self.create_default_config()
+                                
+                                def create_default_config(self):
+                                    """Create default configuration"""
+                                    self.master_roster = {}
+                                    self.attendance_history = {}
+                                    self.save_configuration()
+                                
+                                def save_configuration(self):
+                                    """Save current state"""
+                                    config = {
+                                        'master_roster': self.master_roster,
+                                        'attendance_history': self.attendance_history,
+                                        'last_updated': datetime.now().isoformat()
+                                    }
+                                    with open(self.config_file, 'w') as f:
+                                        json.dump(config, f, indent=2)
+                                
+                                def parse_google_forms_data(self, form_data: str, data_type: str = "responses") -> List[Dict[str, str]]:
+                                    """Parse Google Forms data with multiple format support"""
+                                    students = []
+                                    lines = form_data.strip().split('\n')
+                                    
+                                    print(f"🔍 Parsing {len(lines)} lines of Google Forms data...")
+                                    
+                                    for i, line in enumerate(lines, 1):
+                                        line = line.strip()
+                                        if not line:
+                                            continue
+                                        
+                                        # Skip headers or timestamps
+                                        if any(header in line.lower() for header in ['timestamp', 'email', 'name', 'roll', 'student']):
+                                            continue
+                                        
+                                        student_info = self.extract_student_info(line)
+                                        if student_info:
+                                            students.append(student_info)
+                                            print(f"✅ Line {i}: {student_info['full_name']} ({student_info['roll_number']})")
+                                        else:
+                                            print(f"⚠️ Line {i}: Could not parse '{line[:50]}...'")
+                                    
+                                    return students
+                                
+                                def extract_student_info(self, line: str) -> Optional[Dict[str, str]]:
+                                    """Extract student information from a single line using multiple patterns"""
+                                    line = line.strip()
+                                    
+                                    # Try each pattern
+                                    for pattern in self.google_forms_patterns:
+                                        match = re.match(pattern, line)
+                                        if match:
+                                            group1, group2 = match.groups()
+                                            
+                                            # Determine which group is the roll number
+                                            if group1.isdigit():
+                                                roll_number = group1.zfill(3)
+                                                full_name = group2.strip()
+                                            elif group2.isdigit():
+                                                roll_number = group2.zfill(3)
+                                                full_name = group1.strip()
+                                            else:
+                                                continue
+                                            
+                                            # Clean up the name
+                                            full_name = self.clean_student_name(full_name)
+                                            
+                                            if full_name and len(roll_number) >= 2:
+                                                return {
+                                                    'roll_number': roll_number,
+                                                    'full_name': full_name,
+                                                    'first_name': self.extract_first_name(full_name),
+                                                    'last_name': self.extract_last_name(full_name)
+                                                }
+                                    
+                                    # Try alternative patterns for CSV data
+                                    if ',' in line:
+                                        return self.parse_csv_line(line)
+                                    
+                                    return None
+                                
+                                def parse_csv_line(self, line: str) -> Optional[Dict[str, str]]:
+                                    """Parse CSV format from Google Forms export"""
+                                    try:
+                                        # Split by comma and clean
+                                        parts = [part.strip().strip('"') for part in line.split(',')]
+                                        
+                                        # Look for roll number in any part
+                                        roll_number = None
+                                        name_parts = []
+                                        
+                                        for part in parts:
+                                            if part.isdigit() and 2 <= len(part) <= 4:
+                                                roll_number = part.zfill(3)
+                                            elif part and not any(char in part for char in ['@', '.com', ':', 'AM', 'PM']):
+                                                # Not email or timestamp
+                                                name_parts.append(part)
+                                        
+                                        if roll_number and name_parts:
+                                            full_name = ' '.join(name_parts)
+                                            full_name = self.clean_student_name(full_name)
+                                            
+                                            return {
+                                                'roll_number': roll_number,
+                                                'full_name': full_name,
+                                                'first_name': self.extract_first_name(full_name),
+                                                'last_name': self.extract_last_name(full_name)
+                                            }
+                                    except Exception as e:
+                                        print(f"Error parsing CSV line: {e}")
+                                    
+                                    return None
+                                
+                                def clean_student_name(self, name: str) -> str:
+                                    """Clean and standardize student names"""
+                                    # Remove extra whitespace and special characters
+                                    name = re.sub(r'\s+', ' ', name.strip())
+                                    # Remove common prefixes/suffixes
+                                    name = re.sub(r'^(Mr\.?|Ms\.?|Miss\.?|Mrs\.?)\s+', '', name, flags=re.IGNORECASE)
+                                    # Capitalize properly
+                                    name = ' '.join(word.capitalize() for word in name.split())
+                                    return name
+                                
+                                def extract_first_name(self, full_name: str) -> str:
+                                    """Extract first name from full name"""
+                                    parts = full_name.split()
+                                    return parts[0] if parts else ""
+                                
+                                def extract_last_name(self, full_name: str) -> str:
+                                    """Extract last name from full name"""
+                                    parts = full_name.split()
+                                    return parts[-1] if len(parts) > 1 else ""
+                                
+                                def import_google_forms_csv(self, csv_file: str) -> Dict:
+                                    """Import Google Forms responses from CSV file"""
+                                    try:
+                                        print(f"📁 Reading CSV file: {csv_file}")
+                                        
+                                        # Try to read with pandas first
+                                        try:
+                                            df = pd.read_csv(csv_file)
+                                            print(f"📊 CSV Structure detected:")
+                                            print(f"   Columns: {list(df.columns)}")
+                                            print(f"   Rows: {len(df)}")
+                                            
+                                            # Convert to text format for processing
+                                            form_data = ""
+                                            for _, row in df.iterrows():
+                                                # Combine all non-timestamp columns
+                                                row_data = []
+                                                for col, val in row.items():
+                                                    if pd.notna(val) and 'timestamp' not in col.lower():
+                                                        row_data.append(str(val))
+                                                form_data += ' '.join(row_data) + '\n'
+                                            
+                                        except Exception:
+                                            # Fallback: read as plain text
+                                            with open(csv_file, 'r', encoding='utf-8') as f:
+                                                form_data = f.read()
+                                        
+                                        # Parse the data
+                                        students = self.parse_google_forms_data(form_data, "csv")
+                                        
+                                        if students:
+                                            # Process attendance
+                                            session_name = f"GoogleForms_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+                                            session_data = self.process_students_attendance(students, session_name)
+                                            return session_data
+                                        else:
+                                            return {'error': 'No valid student data found in CSV'}
+                                            
+                                    except FileNotFoundError:
+                                        return {'error': f'File {csv_file} not found'}
+                                    except Exception as e:
+                                        return {'error': f'Error reading CSV: {str(e)}'}
+                                
+                                def process_students_attendance(self, students: List[Dict[str, str]], session_name: str) -> Dict:
+                                    """Process student attendance data and create session"""
+                                    self.current_session = session_name
+                                    
+                                    # Extract roll numbers and create mappings
+                                    present_students = []
+                                    name_mapping = {}
+                                    
+                                    for student in students:
+                                        roll = student['roll_number']
+                                        present_students.append(roll)
+                                        name_mapping[roll] = student['full_name']
+                                        
+                                        # Add to master roster if not exists
+                                        if roll not in self.master_roster:
+                                            self.master_roster[roll] = student['full_name']
+                                    
+                                    # Sort present students
+                                    present_students.sort(key=int)
+                                    
+                                    # Find absentees
+                                    absentees = self.find_absentees_from_roster(present_students)
+                                    
+                                    # Calculate stats
+                                    attendance_stats = self.calculate_attendance_stats(present_students, absentees)
+                                    
+                                    # Create session data
+                                    session_data = {
+                                        'timestamp': datetime.now().isoformat(),
+                                        'source': 'Google Forms',
+                                        'present': present_students,
+                                        'absent': absentees,
+                                        'name_mapping': name_mapping,
+                                        'stats': attendance_stats,
+                                        'total_expected': len(self.master_roster),
+                                        'total_present': len(present_students),
+                                        'detailed_students': students
+                                    }
+                                    
+                                    # Save to history
+                                    self.attendance_history[session_name] = session_data
+                                    self.save_configuration()
+                                    
+                                    return session_data
+                                
+                                def find_absentees_from_roster(self, present_students: List[str]) -> List[str]:
+                                    """Find absent students from master roster"""
+                                    present_set = set(present_students)
+                                    all_students = set(self.master_roster.keys())
+                                    absentees = all_students - present_set
+                                    return sorted(list(absentees), key=int)
+                                
+                                def calculate_attendance_stats(self, present: List[str], absent: List[str]) -> Dict:
+                                    """Calculate attendance statistics"""
+                                    total_expected = len(self.master_roster)
+                                    total_present = len(present)
+                                    total_absent = len(absent)
+                                    
+                                    attendance_percentage = (total_present / total_expected * 100) if total_expected > 0 else 0
+                                    
+                                    return {
+                                        'attendance_percentage': round(attendance_percentage, 2),
+                                        'total_expected': total_expected,
+                                        'total_present': total_present,
+                                        'total_absent': total_absent,
+                                        'is_good_attendance': attendance_percentage >= 75,
+                                        'status': 'Excellent' if attendance_percentage >= 90 else 
+                                                 'Good' if attendance_percentage >= 75 else 
+                                                 'Needs Improvement'
+                                    }
+                                
+                                def display_ordered_attendance_list(self, session_data: Dict, order_by: str = "roll"):
+                                    """Display attendance list in various orders"""
+                                    students = session_data.get('detailed_students', [])
+                                    present = session_data.get('present', [])
+                                    name_mapping = session_data.get('name_mapping', {})
+                                    
+                                    print(f"\n📋 ATTENDANCE LIST - Ordered by {order_by.title()}")
+                                    print("=" * 70)
+                                    
+                                    if order_by.lower() == "roll":
+                                        # Order by roll number
+                                        ordered_students = sorted(students, key=lambda x: int(x['roll_number']))
+                                    elif order_by.lower() == "name" or order_by.lower() == "firstname":
+                                        # Order by first name
+                                        ordered_students = sorted(students, key=lambda x: x['first_name'].lower())
+                                    elif order_by.lower() == "lastname":
+                                        # Order by last name
+                                        ordered_students = sorted(students, key=lambda x: x['last_name'].lower())
+                                    else:
+                                        ordered_students = students
+                                    
+                                    # Display header
+                                    print(f"{'#':>3} {'Roll':>6} {'Status':>8} {'Full Name':<30} {'First Name':<15} {'Last Name':<15}")
+                                    print("-" * 70)
+                                    
+                                    for i, student in enumerate(ordered_students, 1):
+                                        roll = student['roll_number']
+                                        status = "✅ Present" if roll in present else "❌ Absent"
+                                        first_name = student['first_name']
+                                        last_name = student['last_name']
+                                        full_name = student['full_name']
+                                        
+                                        print(f"{i:>3} {roll:>6} {status:>8} {full_name:<30} {first_name:<15} {last_name:<15}")
+                                    
+                                    # Show absent students from master roster
+                                    absent_from_roster = [roll for roll in self.master_roster.keys() 
+                                                         if roll not in [s['roll_number'] for s in students]]
+                                    
+                                    if absent_from_roster:
+                                        print("\n❌ Additional Absent Students (from master roster):")
+                                        for roll in sorted(absent_from_roster, key=int):
+                                            name = self.master_roster[roll]
+                                            print(f"    {roll}: {name}")
+                                
+                                def interactive_google_forms_mode(self):
+                                    """Enhanced interactive mode with Google Forms support"""
+                                    print("🎓 Google Forms Integrated Roll Call Manager")
+                                    print("=" * 60)
+                                    
+                                    while True:
+                                        print("\n📋 Available Actions:")
+                                        print("1. Import Google Forms CSV")
+                                        print("2. Paste Google Forms Response Data")
+                                        print("3. Process Live Attendance (Manual)")
+                                        print("4. Add Students to Master Roster")
+                                        print("5. View Master Roster (with names)")
+                                        print("6. View Last Session (Ordered Display)")
+                                        print("7. View Attendance History")
+                                        print("8. Export Session Data")
+                                        print("9. Show Sample Google Forms Format")
+                                        print("0. Exit")
+                                        
+                                        choice = input("\n🔹 Enter your choice: ").strip()
+                                        
+                                        try:
+                                            if choice == '1':
+                                                self.handle_csv_import()
+                                            elif choice == '2':
+                                                self.handle_forms_paste()
+                                            elif choice == '3':
+                                                self.handle_manual_attendance()
+                                            elif choice == '4':
+                                                self.handle_add_students_with_names()
+                                            elif choice == '5':
+                                                self.display_master_roster_with_names()
+                                            elif choice == '6':
+                                                self.handle_ordered_display()
+                                            elif choice == '7':
+                                                self.display_attendance_history()
+                                            elif choice == '8':
+                                                self.export_session()
+                                            elif choice == '9':
+                                                self.show_google_forms_format()
+                                            elif choice == '0':
+                                                print("👋 Goodbye! Configuration saved automatically.")
+                                                break
+                                            else:
+                                                print("❌ Invalid choice. Please try again.")
+                                                
+                                        except KeyboardInterrupt:
+                                            print("\n\n👋 Exiting... Configuration saved.")
+                                            break
+                                        except Exception as e:
+                                            print(f"❌ Error: {e}")
+                                
+                                def handle_csv_import(self):
+                                    """Handle CSV import from Google Forms"""
+                                    print("\n📁 Import Google Forms CSV")
+                                    csv_file = input("Enter CSV file path: ").strip().strip('"')
+                                    
+                                    if not csv_file:
+                                        print("❌ No file specified.")
+                                        return
+                                    
+                                    result = self.import_google_forms_csv(csv_file)
+                                    
+                                    if 'error' in result:
+                                        print(f"❌ {result['error']}")
+                                    else:
+                                        print("✅ CSV imported successfully!")
+                                        self.display_session_results(result)
+                                
+                                def handle_forms_paste(self):
+                                    """Handle pasting Google Forms response data"""
+                                    print("\n📝 Paste Google Forms Response Data")
+                                    print("Supported formats:")
+                                    print("  • FirstName LastName RollNumber")
+                                    print("  • RollNumber FirstName LastName") 
+                                    print("  • FirstName LastName - RollNumber")
+                                    print("  • CSV format from Google Forms export")
+                                    print("\nEnter 'END' on a new line when finished:\n")
+                                    
+                                    lines = []
+                                    while True:
+                                        line = input()
+                                        if line.strip().upper() == 'END':
+                                            break
+                                        lines.append(line)
+                                    
+                                    form_data = '\n'.join(lines)
+                                    students = self.parse_google_forms_data(form_data)
+                                    
+                                    if students:
+                                        session_name = input("\n🏷️ Enter session name (or press Enter for auto-generated): ").strip()
+                                        if not session_name:
+                                            session_name = f"Manual_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+                                        
+                                        session_data = self.process_students_attendance(students, session_name)
+                                        self.display_session_results(session_data)
+                                    else:
+                                        print("❌ No valid student data found.")
+                                
+                                def handle_add_students_with_names(self):
+                                    """Handle adding students with names to master roster"""
+                                    print("\n➕ Add Students with Names to Master Roster")
+                                    print("Format: FirstName LastName RollNumber (one per line)")
+                                    print("Enter 'END' on a new line when finished:\n")
+                                    
+                                    lines = []
+                                    while True:
+                                        line = input()
+                                        if line.strip().upper() == 'END':
+                                            break
+                                        lines.append(line)
+                                    
+                                    form_data = '\n'.join(lines)
+                                    students = self.parse_google_forms_data(form_data)
+                                    
+                                    added_count = 0
+                                    for student in students:
+                                        roll = student['roll_number']
+                                        name = student['full_name']
+                                        
+                                        if roll not in self.master_roster:
+                                            self.master_roster[roll] = name
+                                            print(f"✅ Added: {roll} - {name}")
+                                            added_count += 1
+                                        else:
+                                            print(f"⚠️ Already exists: {roll} - {self.master_roster[roll]}")
+                                    
+                                    if added_count > 0:
+                                        self.save_configuration()
+                                        print(f"\n✅ Successfully added {added_count} students to master roster.")
+                                
+                                def display_master_roster_with_names(self):
+                                    """Display master roster with full names"""
+                                    print(f"\n📚 Master Roster ({len(self.master_roster)} students):")
+                                    print("-" * 50)
+                                    
+                                    if not self.master_roster:
+                                        print("  No students in roster. Add some students first.")
+                                        return
+                                    
+                                    # Sort by roll number
+                                    sorted_roster = sorted(self.master_roster.items(), key=lambda x: int(x[0]))
+                                    
+                                    print(f"{'#':>3} {'Roll':>6} {'Full Name':<35}")
+                                    print("-" * 50)
+                                    
+                                    for i, (roll, name) in enumerate(sorted_roster, 1):
+                                        print(f"{i:>3} {roll:>6} {name:<35}")
+                                
+                                def handle_ordered_display(self):
+                                    """Handle ordered display of last session"""
+                                    if not self.attendance_history:
+                                        print("❌ No session data available.")
+                                        return
+                                    
+                                    latest_session = list(self.attendance_history.keys())[-1]
+                                    session_data = self.attendance_history[latest_session]
+                                    
+                                    print("\n📊 Display Options:")
+                                    print("1. Order by Roll Number")
+                                    print("2. Order by First Name")
+                                    print("3. Order by Last Name")
+                                    
+                                    choice = input("Choose ordering (1-3): ").strip()
+                                    
+                                    order_mapping = {'1': 'roll', '2': 'firstname', '3': 'lastname'}
+                                    order_by = order_mapping.get(choice, 'roll')
+                                    
+                                    self.display_ordered_attendance_list(session_data, order_by)
+                                
+                                def show_google_forms_format(self):
+                                    """Show sample Google Forms formats"""
+                                    print("\n📋 Sample Google Forms Response Formats:")
+                                    print("=" * 50)
+                                    print("✅ Supported Formats:")
+                                    print("  1. John Doe 045")
+                                    print("  2. 045 John Doe")
+                                    print("  3. John Doe - 045")
+                                    print("  4. 045 - John Doe")
+                                    print("  5. John,Doe,045 (CSV format)")
+                                    print("  6. 2024-01-20 10:30:00,john@email.com,John Doe,045")
+                                    print("\n❌ Formats to Avoid:")
+                                    print("  • Missing roll numbers")
+                                    print("  • Special characters in names")
+                                    print("  • Inconsistent separators")
+                                
+                                def display_session_results(self, session_data: Dict):
+                                    """Display comprehensive session results"""
+                                    print("\n" + "="*70)
+                                    print("📊 GOOGLE FORMS ATTENDANCE ANALYSIS")
+                                    print("="*70)
+                                    
+                                    stats = session_data['stats']
+                                    print(f"📅 Session: {self.current_session}")
+                                    print(f"🕐 Time: {datetime.fromisoformat(session_data['timestamp']).strftime('%Y-%m-%d %H:%M:%S')}")
+                                    print(f"📱 Source: {session_data.get('source', 'Manual')}")
+                                    print(f"👥 Present: {stats['total_present']}/{stats['total_expected']} students")
+                                    print(f"📈 Attendance: {stats['attendance_percentage']}%")
+                                    print(f"🏆 Status: {stats['status']}")
+                                    
+                                    # Ask for display preference
+                                    print(f"\n📋 Would you like to see the detailed list?")
+                                    show_details = input("Show detailed attendance list? (y/n): ").lower().strip()
+                                    
+                                    if show_details == 'y':
+                                        print("\n📊 Choose display order:")
+                                        print("1. Roll Number")
+                                        print("2. First Name") 
+                                        print("3. Last Name")
+                                        
+                                        choice = input("Choose (1-3, default=1): ").strip() or '1'
+                                        order_mapping = {'1': 'roll', '2': 'firstname', '3': 'lastname'}
+                                        order_by = order_mapping.get(choice, 'roll')
+                                        
+                                        self.display_ordered_attendance_list(session_data, order_by)
+                                
+                                def display_attendance_history(self):
+                                    """Display attendance history"""
+                                    print(f"\n📊 Attendance History ({len(self.attendance_history)} sessions):")
+                                    
+                                    if not self.attendance_history:
+                                        print("  No attendance history available.")
+                                        return
+                                    
+                                    for session_name, session_data in list(self.attendance_history.items())[-5:]:
+                                        timestamp = datetime.fromisoformat(session_data['timestamp']).strftime('%Y-%m-%d %H:%M')
+                                        stats = session_data['stats']
+                                        source = session_data.get('source', 'Manual')
+                                        
+                                        print(f"\n  📅 {session_name} ({timestamp})")
+                                        print(f"     Source: {source}")
+                                        print(f"     Present: {stats['total_present']}/{stats['total_expected']} ({stats['attendance_percentage']}%)")
+                                        print(f"     Status: {stats['status']}")
+                                
+                                def export_session(self):
+                                    """Export session data"""
+                                    if not self.attendance_history:
+                                        print("❌ No session data to export.")
+                                        return
+                                    
+                                    latest_session = list(self.attendance_history.keys())[-1]
+                                    session_data = self.attendance_history[latest_session]
+                                    
+                                    # Export as CSV
+                                    filename = f"attendance_export_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
+                                    
+                                    with open(filename, 'w', newline='', encoding='utf-8') as f:
+                                        writer = csv.writer(f)
+                                        
+                                        # Write header
+                                        writer.writerow(['Roll Number', 'Full Name', 'First Name', 'Last Name', 'Status'])
+                                        
+                                        # Write present students
+                                        if 'detailed_students' in session_data:
+                                            for student in sorted(session_data['detailed_students'], key=lambda x: int(x['roll_number'])):
+                                                writer.writerow([
+                                                    student['roll_number'],
+                                                    student['full_name'],
+                                                    student['first_name'],
+                                                    student['last_name'],
+                                                    'Present'
+                                                ])
+                                        
+                                        # Write absent students
+                                        for roll in session_data.get('absent', []):
+                                            name = self.master_roster.get(roll, 'Unknown')
+                                            first_name = self.extract_first_name(name)
+                                            last_name = self.extract_last_name(name)
+                                            writer.writerow([roll, name, first_name, last_name, 'Absent'])
+                                    
+                                    print(f"✅ Session data exported to: {filename}")
+                            
+                            
+                            # ==================== MAIN EXECUTION ====================
+                            def main():
+                                """Main function for Google Forms integrated system"""
+                                print("🚀 Starting Google Forms Roll Call Manager...")
+                                
+                                # Create manager
+                                manager = GoogleFormsRollCallManager()
+                                
+                                # Check if first run
+                                if not manager.master_roster:
+                                    print("\n🔧 First time setup detected!")
+                                    print("You can:")
+                                    print("1. Import a Google Forms CSV file")
+                                    print("2. Manually add students")
+                                    print("3. Use demo data for testing")
+                                    
+                                    choice = input("Choose option (1-3): ").strip()
+                                    
+                                    if choice == '3':
+                                        # Demo data
+                                        demo_students = [
+                                            {'roll_number': '001', 'full_name': 'Alice Johnson', 'first_name': 'Alice', 'last_name': 'Johnson'},
+                                            {'roll_number': '002', 'full_name': 'Bob Smith', 'first_name': 'Bob', 'last_name': 'Smith'},
+                                            {'roll_number': '012', 'full_name': 'Charlie Brown', 'first_name': 'Charlie', 'last_name': 'Brown'},
+                                        ]
+                                        
+                                        for student in demo_students:
+                                            manager.master_roster[student['roll_number']] = student['full_name']
+                                        
+                                        manager.save_configuration()
+                                        print("✅ Demo data loaded!")
+                                
+                                # Start interactive mode
+                                manager.interactive_google_forms_mode()
+                            
+                            
+                            if __name__ == "__main__":
+                                # Install required packages if needed
+                                try:
+                                    import pandas as pd
+                                except ImportError:
+                                    print("⚠️ pandas not found. Installing...")
+                                    os.system("pip install pandas")
+                                    import pandas as pd
+                                
+                                main()</pre>
+                    </div>
+                </div>
+
+                <div class="demo-section">
+                    <div class="demo-title">📊 Sample Output - Google Forms Processing</div>
+                    <div class="demo-console">🎓 Google Forms Integrated Roll Call Manager
+============================================================
+
+📋 Available Actions:
+1. Import Google Forms CSV
+2. Paste Google Forms Response Data
+3. Process Live Attendance (Manual)
+4. Add Students to Master Roster
+5. View Master Roster (with names)
+6. View Last Session (Ordered Display)
+
+🔹 Enter your choice: 1
+
+📁 Import Google Forms CSV
+Enter CSV file path: attendance_responses.csv
+
+📁 Reading CSV file: attendance_responses.csv
+📊 CSV Structure detected:
+   Columns: ['Timestamp', 'Name', 'Roll Number']
+   Rows: 25
+
+🔍 Parsing 25 lines of Google Forms data...
+✅ Line 1: Alice Johnson (001)
+✅ Line 2: Bob Smith (002)
+✅ Line 3: Charlie Brown (012)
+...
+
+✅ CSV imported successfully!
+======================================================================
+📊 GOOGLE FORMS ATTENDANCE ANALYSIS
+======================================================================
+📅 Session: GoogleForms_20241201_143545
+🕐 Time: 2024-12-01 14:35:45
+📱 Source: Google Forms
+👥 Present: 23/25 students
+📈 Attendance: 92.0%
+🏆 Status: Excellent</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>🖼️ Output Gallery</h2>
+                <p>Visual representation of system outputs and features</p>
+            </div>
+            <div class="section-content">
+                <div class="output-gallery">
+                    <div class="output-card">
+                        <div class="output-image">
+                            📊 Interactive Menu<br>
+                            Dynamic Options<br>
+                            Real-time Choices
+                        </div>
+                        <div class="output-description">
+                            <div class="output-title">Interactive Console Interface</div>
+                            <div class="output-text">User-friendly menu system with numbered options for easy navigation and feature access.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="output-card">
+                        <div class="output-image">
+                            ✅ Present Students<br>
+                            ❌ Absent Students<br>
+                            📈 Statistics
+                        </div>
+                        <div class="output-description">
+                            <div class="output-title">Attendance Analysis Results</div>
+                            <div class="output-text">Comprehensive attendance breakdown with visual indicators and percentage calculations.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="output-card">
+                        <div class="output-image">
+                            📁 CSV Import<br>
+                            📊 Data Processing<br>
+                            🔍 Parsing Results
+                        </div>
+                        <div class="output-description">
+                            <div class="output-title">Google Forms CSV Processing</div>
+                            <div class="output-text">Advanced CSV parsing with automatic data structure detection and intelligent field mapping.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="output-card">
+                        <div class="output-image">
+                            📚 Master Roster<br>
+                            👥 Student List<br>
+                            📝 Name Management
+                        </div>
+                        <div class="output-description">
+                            <div class="output-title">Master Roster Display</div>
+                            <div class="output-text">Organized student database with roll numbers and full names, sortable by various criteria.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="output-card">
+                        <div class="output-image">
+                            📈 Trend Analysis<br>
+                            📊 Statistics<br>
+                            ⏱️ Historical Data
+                        </div>
+                        <div class="output-description">
+                            <div class="output-title">Attendance Trends & Analytics</div>
+                            <div class="output-text">Advanced analytics showing attendance patterns, frequent absentees, and performance trends over time.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="output-card">
+                        <div class="output-image">
+                            💾 Export Options<br>
+                            📤 Data Export<br>
+                            📋 CSV Generation
+                        </div>
+                        <div class="output-description">
+                            <div class="output-title">Data Export & Reporting</div>
+                            <div class="output-text">Professional export functionality generating CSV reports with detailed attendance information.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>🚀 Key Features Comparison</h2>
+                <p>Detailed feature breakdown between versions</p>
+            </div>
+            <div class="section-content">
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                        <thead>
+                            <tr style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                                <th style="padding: 15px; text-align: left; border-radius: 10px 0 0 0;">Feature</th>
+                                <th style="padding: 15px; text-align: center;">Version 1.0</th>
+                                <th style="padding: 15px; text-align: center; border-radius: 0 10px 0 0;">Version 2.0</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: #f8f9fa;">
+                                <td style="padding: 12px; font-weight: 600;">Real-time Processing</td>
+                                <td style="padding: 12px; text-align: center;">✅</td>
+                                <td style="padding: 12px; text-align: center;">✅</td>
+                            </tr>
+                            <tr style="background: white;">
+                                <td style="padding: 12px; font-weight: 600;">Interactive Console</td>
+                                <td style="padding: 12px; text-align: center;">✅</td>
+                                <td style="padding: 12px; text-align: center;">✅</td>
+                            </tr>
+                            <tr style="background: #f8f9fa;">
+                                <td style="padding: 12px; font-weight: 600;">JSON Configuration</td>
+                                <td style="padding: 12px; text-align: center;">✅</td>
+                                <td style="padding: 12px; text-align: center;">✅</td>
+                            </tr>
+                            <tr style="background: white;">
+                                <td style="padding: 12px; font-weight: 600;">Google Forms Integration</td>
+                                <td style="padding: 12px; text-align: center;">❌</td>
+                                <td style="padding: 12px; text-align: center;">✅</td>
+                            </tr>
+                            <tr style="background: #f8f9fa;">
+                                <td style="padding: 12px; font-weight: 600;">CSV Import/Export</td>
+                                <td style="padding: 12px; text-align: center;">Basic</td>
+                                <td style="padding: 12px; text-align: center;">Advanced</td>
+                            </tr>
+                            <tr style="background: white;">
+                                <td style="padding: 12px; font-weight: 600;">Name Management</td>
+                                <td style="padding: 12px; text-align: center;">Roll Numbers</td>
+                                <td style="padding: 12px; text-align: center;">Full Names</td>
+                            </tr>
+                            <tr style="background: #f8f9fa;">
+                                <td style="padding: 12px; font-weight: 600;">Data Parsing Patterns</td>
+                                <td style="padding: 12px; text-align: center;">3 Patterns</td>
+                                <td style="padding: 12px; text-align: center;">6+ Patterns</td>
+                            </tr>
+                            <tr style="background: white;">
+                                <td style="padding: 12px; font-weight: 600;">Ordered Display Options</td>
+                                <td style="padding: 12px; text-align: center;">❌</td>
+                                <td style="padding: 12px; text-align: center;">✅</td>
+                            </tr>
+                            <tr style="background: #f8f9fa;">
+                                <td style="padding: 12px; font-weight: 600;">Pandas Integration</td>
+                                <td style="padding: 12px; text-align: center;">❌</td>
+                                <td style="padding: 12px; text-align: center;">✅</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>💡 Implementation Guide</h2>
+                <p>Step-by-step setup and usage instructions</p>
+            </div>
+            <div class="section-content">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 20px 0;">
+                    <div>
+                        <h3 style="color: #333; margin-bottom: 15px;">🔧 Installation Steps</h3>
+                        <ol style="padding-left: 20px; color: #555; line-height: 1.8;">
+                            <li>Download the Python files</li>
+                            <li>Install required dependencies:<br>
+                                <code style="background: #f1f3f4; padding: 4px 8px; border-radius: 4px; font-size: 0.9em;">pip install pandas</code>
+                            </li>
+                            <li>Run the script:<br>
+                                <code style="background: #f1f3f4; padding: 4px 8px; border-radius: 4px; font-size: 0.9em;">python roll_call_system.py</code>
+                            </li>
+                            <li>Follow the interactive prompts</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h3 style="color: #333; margin-bottom: 15px;">📋 Usage Tips</h3>
+                        <ul style="list-style: none; padding: 0; color: #555; line-height: 1.8;">
+                            <li style="margin-bottom: 8px;">💡 Start with Version 1.0 for basic needs</li>
+                            <li style="margin-bottom: 8px;">🔗 Use Version 2.0 for Google Forms integration</li>
+                            <li style="margin-bottom: 8px;">📊 Export data regularly for backup</li>
+                            <li style="margin-bottom: 8px;">🎯 Use consistent naming conventions</li>
+                            <li style="margin-bottom: 8px;">⚙️ Configure master roster first</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="demo-section">
+                    <div class="demo-title">🎯 Quick Start Example</div>
+                    <div class="demo-console">$ python dynamic_roll_call_v1.py
+
+🚀 Starting Dynamic Roll Call Manager...
+
+🔧 First time setup detected!
+Would you like to add some students to get started? (y/n): y
+Enter roll numbers (comma-separated) or press Enter for demo data: 001,002,012,025,045
+
+✅ Added student: 001
+✅ Added student: 002  
+✅ Added student: 012
+✅ Added student: 025
+✅ Added student: 045
+
+🎓 Dynamic Roll Call Manager - Interactive Mode
+============================================================
+
+📋 Available Actions:
+1. Process Live Attendance
+2. Add Students to Roster
+... (menu continues)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>📊 Advanced Features Demo</h2>
+                <p>Showcasing the powerful capabilities of both versions</p>
+            </div>
+            <div class="section-content">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 20px 0;">
+                    <div class="demo-section">
+                        <div class="demo-title">📈 Attendance Trends Analysis</div>
+                        <div class="demo-console">📈 Attendance Trends (Last 7 sessions):
+   Average Attendance: 87.3%
+   
+   Sessions Analyzed: 7
+   Attendance Trend:
+   • Session_20241125: 92.0%
+   • Session_20241126: 88.5%  
+   • Session_20241127: 91.2%
+   • Session_20241128: 85.7%
+   • Session_20241129: 89.1%
+   • Session_20241130: 82.4%
+   • Session_20241201: 92.0%
+   
+   Frequent Absentees:
+   • 089: 3 absences
+   • 095: 2 absences</div>
+                    </div>
+                    
+                    <div class="demo-section">
+                        <div class="demo-title">📋 Ordered Display Options</div>
+                        <div class="demo-console">📋 ATTENDANCE LIST - Ordered by Name
+========================================
+  # Roll   Status    Full Name           
+----------------------------------------
+  1  001  ✅ Present  Alice Johnson      
+  2  002  ✅ Present  Bob Smith          
+  3  012  ✅ Present  Charlie Brown      
+  4  025  ❌ Absent   David Wilson       
+  5  045  ✅ Present  Emma Davis         
+  6  067  ✅ Present  Frank Miller       
+  7  089  ❌ Absent   Grace Taylor       
+  8  095  ❌ Absent   Henry Clark        </div>
+                    </div>
+                </div>
+
+                <div class="demo-section">
+                    <div class="demo-title">🔍 Google Forms Data Parsing</div>
+                    <div class="demo-console">🔍 Parsing 15 lines of Google Forms data...
+
+✅ Line 1: Alice Johnson (001)
+✅ Line 2: Bob Smith (002)
+✅ Line 3: Charlie Brown (012)
+✅ Line 4: David Wilson (025)
+⚠️ Line 5: Could not parse 'Invalid entry without roll number'
+✅ Line 6: Emma Davis (045)
+✅ Line 7: Frank Miller (067)
+✅ Line 8: Grace Taylor (089)
+
+📊 Processing Results:
+• Successfully parsed: 7 students
+• Skipped invalid entries: 1
+• Added to master roster: 3 new students
+• Updated existing records: 4 students</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>⚡ Performance & Benefits</h2>
+                <p>Why choose this Dynamic Roll Call System</p>
+            </div>
+            <div class="section-content">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin: 20px 0;">
+                    <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 25px; border-radius: 15px; text-align: center;">
+                        <h3 style="margin-bottom: 15px;">🚀 Speed & Efficiency</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li>⚡ Real-time processing</li>
+                            <li>🔄 Automated data parsing</li>
+                            <li>💾 Instant save & load</li>
+                            <li>📊 Quick analytics</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #007bff 0%, #6610f2 100%); color: white; padding: 25px; border-radius: 15px; text-align: center;">
+                        <h3 style="margin-bottom: 15px;">🎯 Accuracy & Reliability</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li>🔍 Smart pattern recognition</li>
+                            <li>✅ Data validation</li>
+                            <li>🛡️ Error handling</li>
+                            <li>📝 Detailed logging</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #fd7e14 0%, #e83e8c 100%); color: white; padding: 25px; border-radius: 15px; text-align: center;">
+                        <h3 style="margin-bottom: 15px;">💼 Professional Features</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li>📈 Advanced analytics</li>
+                            <li>📋 Multiple export formats</li>
+                            <li>🔗 Integration ready</li>
+                            <li>🎨 User-friendly interface</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 15px; text-align: center; margin: 30px 0;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 15px;">🏆 Perfect for Educational Institutions</h3>
+                    <p style="font-size: 1.1rem; opacity: 0.9; max-width: 800px; margin: 0 auto;">
+                        Whether you're managing a small class or a large institution, our Dynamic Roll Call System 
+                        adapts to your needs with powerful automation, intelligent data processing, and comprehensive reporting features.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-text">🎓 Dynamic Roll Call System</div>
+            <div class="footer-subtitle">Professional Attendance Management Solution • Python-Powered • Ready to Deploy</div>
+            <div style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                📧 Contact: Your Institution • 📞 Support Available • 🌐 Open Source Ready
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function copyCode(elementId) {
+            const codeElement = document.getElementById(elementId);
+            const text = codeElement.textContent;
+            
+            // Create a temporary textarea to copy the text
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            
+            // Update button text temporarily
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = '✅ Copied!';
+            button.classList.add('copied');
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.classList.remove('copied');
+            }, 2000);
+        }
+
+        // Add smooth scrolling for better user experience
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add loading animation for code sections
+        document.addEventListener('DOMContentLoaded', function() {
+            const codeContainers = document.querySelectorAll('.code-container');
+            codeContainers.forEach(container => {
+                container.style.opacity = '0';
+                container.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    container.style.transition = 'all 0.5s ease';
+                    container.style.opacity = '1';
+                    container.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        });
+
+        // Add interactive demo functionality
+        function showDemoAlert(message) {
+            alert('🎯 Demo Feature: ' + message + '\n\nThis would execute the actual function in the real system!');
+        }
+
+        // Add particle effect for better visual appeal
+        function createParticles() {
+            const particles = document.createElement('div');
+            particles.style.position = 'fixed';
+            particles.style.top = '0';
+            particles.style.left = '0';
+            particles.style.width = '100%';
+            particles.style.height = '100%';
+            particles.style.pointerEvents = 'none';
+            particles.style.zIndex = '-1';
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = '2px';
+                particle.style.height = '2px';
+                particle.style.background = 'rgba(255, 255, 255, 0.3)';
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `float ${3 + Math.random() * 4}s ease-in-out infinite`;
+                particles.appendChild(particle);
+            }
+            
+            document.body.appendChild(particles);
+        }
+
+        // Add CSS animation for particles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+                50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize particles
+        createParticles();
+    </script>
+</body>
+</html>
